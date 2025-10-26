@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FinPilot AI Financial Advisor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.27.0"
+  }
+}
+</script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=Source+Sans+Pro:wght@400;600&display=swap');
+
+  /* --- Keyframe Animations --- */
+  @keyframes fadeInContent {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes aurora-glow {
+    0% { transform: translate(-50%, -50%) rotate(0deg) scale(1.2); opacity: 0.3; }
+    50% { transform: translate(-50%, -50%) rotate(180deg) scale(1.5); opacity: 0.5; }
+    100% { transform: translate(-50%, -50%) rotate(360deg) scale(1.2); opacity: 0.3; }
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 12px 2px var(--glow-color); }
+    50% { box-shadow: 0 0 20px 5px var(--glow-color); }
+  }
+
+  /* --- Base & Typography --- */
+  body {
+    font-family: 'Source Sans Pro', sans-serif;
+    background-color: #030712; /* gray-950 - Deep Ocean */
+    color: #D1D5DB; /* gray-300 */
+    overflow-x: hidden;
+  }
+
+  .font-heading {
+    font-family: 'Inter', sans-serif;
+  }
+
+  .aurora-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: -1;
+  }
+
+  .aurora-background::before,
+  .aurora-background::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 120vmax;
+    height: 120vmax;
+    border-radius: 50%;
+    animation: aurora-glow 25s linear infinite;
+  }
+
+  .aurora-background::before {
+    background-image: radial-gradient(circle, rgba(45, 212, 191, 0.2) 0%, rgba(45, 212, 191, 0) 50%); /* teal-400 */
+  }
+
+  .aurora-background::after {
+    background-image: radial-gradient(circle, rgba(139, 92, 246, 0.15) 0%, rgba(139, 92, 246, 0) 50%);
+    animation-delay: -12s;
+  }
+  
+  /* --- Custom Classes for new Style --- */
+  .animate-fadeInContent {
+    animation: fadeInContent 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+  }
+
+  .glass-pane {
+    background-color: rgba(16, 24, 48, 0.6); /* custom deep blue transparent */
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(55, 65, 81, 0.5); /* gray-700/50 */
+    border-radius: 1.25rem; /* 20px */
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  }
+
+  .input-glow {
+    background-color: rgba(3, 7, 18, 0.8); /* gray-950/80 */
+    border: 1px solid #4B5563; /* gray-600 */
+    border-radius: 0.5rem;
+    padding: 0.8rem;
+    transition: all 0.3s ease;
+  }
+
+  .input-glow:focus,
+  .input-glow:focus-within {
+    outline: none;
+    border-color: #2DD4BF; /* teal-400 */
+    box-shadow: 0 0 0 2px rgba(45, 212, 191, 0.3), inset 0 0 4px rgba(45, 212, 191, 0.1);
+  }
+
+  .card-glow-hover:hover {
+     border-color: rgba(45, 212, 191, 0.4); /* teal-400 */
+     box-shadow: 0 0 20px rgba(45, 212, 191, 0.1);
+  }
+
+  .card-glow-highlight {
+     border-color: rgba(45, 212, 191, 0.6); /* teal-400 */
+     box-shadow: 0 0 25px rgba(45, 212, 191, 0.15);
+  }
+
+  /* --- Custom scrollbar --- */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #030712; /* gray-950 */
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #374151; /* gray-700 */
+    border-radius: 5px;
+    border: 2px solid #030712; /* gray-950 */
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #4B5563; /* gray-600 */
+  }
+</style>
+</head>
+  <body class="antialiased">
+    <div class="aurora-background"></div>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>

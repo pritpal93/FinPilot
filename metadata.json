@@ -1,0 +1,7 @@
+{
+  "name": "FinPilot ",
+  "description": "An AI-powered tool that provides personalized investment suggestions for beginners based on their financial profile, goals, and risk tolerance.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
